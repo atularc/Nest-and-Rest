@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes, viewport-fit=cover">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <style>
+      /* Portrait only (playable ads / web): a 9:16 stage. Portrait screens are filled edge to edge (the game's UI scales
+         to any portrait shape); landscape or desktop screens get a centred portrait column, never a stretched landscape game. */
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1f3550; touch-action: none; }
+      #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #1f3550; }
+      #unity-canvas { display: block; width: 100%; height: 100%; background: {{{ BACKGROUND_COLOR }}}; outline: none; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      var stage = document.getElementById("stage");
+      var ASPECT = 9 / 16;          // width / height of the game
+      var MAX_PORTRAIT = 0.75;      // any screen narrower than 3:4 counts as portrait and is filled completely
+      function fit() {
+        var w = window.innerWidth, h = window.innerHeight;
+        if (w / h <= MAX_PORTRAIT) { stage.style.width = w + "px"; stage.style.height = h + "px"; }
+        else { stage.style.height = h + "px"; stage.style.width = Math.round(h * ASPECT) + "px"; }
+      }
+      window.addEventListener("resize", fit);
+      window.addEventListener("orientationchange", function () { setTimeout(fit, 150); });
+      fit();
+
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+        workerUrl: "Build/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      }).then(function () { fit(); }).catch(function (message) { console.error(message); });
+    </script>
+  </body>
+</html>

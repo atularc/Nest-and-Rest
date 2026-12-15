@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53defeb4a6963a047ab24f0429fb5dc0, type: 3}
+  m_Name: GameArt
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalHomes.GameArt
+  animals:
+  - {fileID: 21300000, guid: 4a8b33d30f2f6b44587af2fd23187014, type: 3}
+  - {fileID: 21300000, guid: 7e1fda7fbdc358545a9ae41a4ae5adb0, type: 3}
+  - {fileID: 21300000, guid: c1811f5a14050b44c9b2fa990bb70d60, type: 3}
+  - {fileID: 21300000, guid: 41d6c85f7bca89d43bb42c34b90e3f1f, type: 3}
+  - {fileID: 21300000, guid: 7a3d00c273ae2f5499cf298eb813e9fb, type: 3}
+  - {fileID: 21300000, guid: e05f146aa6ee10a4aae8306ae25c9aae, type: 3}
+  - {fileID: 21300000, guid: 1424b02b2d363364899ac4ba002ac7a7, type: 3}
+  - {fileID: 21300000, guid: 173ced8e66328aa4eb1bc36993cb7f98, type: 3}
+  - {fileID: 21300000, guid: 30cd1e64e4cc14044a083305afc043aa, type: 3}
+  - {fileID: 21300000, guid: b4d720473e7729d45a059079b2f692b1, type: 3}
+  - {fileID: 21300000, guid: 7e33bae115c6fb64787cebc460c1a2ad, type: 3}
+  - {fileID: 21300000, guid: 14ec713eb94301240962f1e08d39f1ce, type: 3}
+  - {fileID: 21300000, guid: d8a194cb0f0a42049b9fd4ce786afb09, type: 3}
+  - {fileID: 21300000, guid: b9cfce36877f84c458fd1335fbb13888, type: 3}
+  - {fileID: 21300000, guid: 077910affa6bb5b4faf958dc0d401e1c, type: 3}
+  - {fileID: 21300000, guid: 8b93e9f6e9c5c3c4ea591f5667e1b51d, type: 3}
+  - {fileID: 21300000, guid: 086dfc7f3741dae4cb48be43803f72dd, type: 3}
+  - {fileID: 21300000, guid: 058fc00f00d98f344a0ed9b18de8af74, type: 3}
+  - {fileID: 21300000, guid: 97b7fc7109fa5694d950a2f9fe7aed3c, type: 3}
+  - {fileID: 21300000, guid: 4701b6012623066479acb2c02d7815d4, type: 3}
+  - {fileID: 21300000, guid: a3196eed4efdffa4995f00a84b97974d, type: 3}
+  - {fileID: 21300000, guid: 32c302297237a444da375791891dab6c, type: 3}
+  - {fileID: 21300000, guid: b0498f212e9a93f4380eb2115f32a69e, type: 3}
+  - {fileID: 21300000, guid: 3ea7f58b08049264e83a310a229eb1cd, type: 3}
+  happy:
+  - {fileID: 21300000, guid: e798c8ae446cd974095ade7b2cc0a7db, type: 3}
+  - {fileID: 21300000, guid: 9f76e9ece59c159498703879e4f3aa3f, type: 3}
+  - {fileID: 21300000, guid: ef4d4c21b81ef6c4b9ffbd7cd26e7c59, type: 3}
+  - {fileID: 21300000, guid: eb4dfa76a049b8a4bba021ae7a275e5c, type: 3}
+  - {fileID: 21300000, guid: c0a616e8d9e3b8a49a92367e97b7955f, type: 3}
+  - {fileID: 21300000, guid: f93693d53156b824eb0ded6b1aee6a03, type: 3}
+  - {fileID: 21300000, guid: 83961bc39d8baf243a53477e35cdb242, type: 3}
+  - {fileID: 21300000, guid: 57045a9d5cc13934a898da706d25f5d9, type: 3}
+  - {fileID: 21300000, guid: e41aa5fb0c516dc468b35b39b26d774a, type: 3}
+  - {fileID: 21300000, guid: 2c5d82913f43fb54f9d4f1a797706fea, type: 3}
+  - {fileID: 21300000, guid: 49a930f2e8fa0f840871983a3933c613, type: 3}
+  - {fileID: 21300000, guid: c77154571b6677c489256798786b5696, type: 3}
+  - {fileID: 21300000, guid: 18e009baec7ec3a4d9c58c115750e60b, type: 3}
+  - {fileID: 21300000, guid: 031c560335f85924eb7078c4d19563ba, type: 3}
+  - {fileID: 21300000, guid: dd6e8858fd510a74fad916ed96fcfac0, type: 3}
+  - {fileID: 21300000, guid: 839150b10a89c5640815eff6dd8806dd, type: 3}
+  - {fileID: 21300000, guid: e9fd0929f980bdc40b6815d73ebd3e71, type: 3}
+  - {fileID: 21300000, guid: 2c4dd7771adc55d429b687ea5690e18c, type: 3}
+  - {fileID: 21300000, guid: 03ece726616bac44f8b97ca9114d74c4, type: 3}
+  - {fileID: 21300000, guid: 698838a5dab9f5a4492f66ea7eca5df0, type: 3}
+  - {fileID: 21300000, guid: b641b9a18c2779846aad312790cafda9, type: 3}
+  - {fileID: 21300000, guid: 5855c3a8baceeef41a021880f4121d04, type: 3}
+  - {fileID: 21300000, guid: b12edbc222345464d94a4926dbcca795, type: 3}
+  - {fileID: 21300000, guid: 8cf380b91745276459d8218fc285bb8a, type: 3}
+  sleepCover:
+  - {fileID: 21300000, guid: 0ec7f3821c8a57c419ab1f188b0c63ca, type: 3}
+  - {fileID: 21300000, guid: 8529324cc2e46a14090f5437cd00ce4c, type: 3}
+  - {fileID: 21300000, guid: bfff6e3a4147e614ebadaebe2ba35c07, type: 3}
+  tangle:
+  - {fileID: 21300000, guid: c7a1010d6989f224d9b5a3d4a1f36cb4, type: 3}
+  - {fileID: 21300000, guid: 8e32e8cd4fe89d44fb25c13e48620ac0, type: 3}
+  - {fileID: 21300000, guid: 5beec8f1f573870469e5d59ea9c25c42, type: 3}
+  homes:
+  - {fileID: 21300000, guid: 4db41f54aed77b54dbd9aa14b89838c3, type: 3}
+  - {fileID: 21300000, guid: 569259990f92841498d57dde0380a62e, type: 3}
+  - {fileID: 21300000, guid: bd5c9a39715a7c64989826839602c9ce, type: 3}
+  racks:
+  - {fileID: 21300000, guid: 56ae5fe4737c3734c919e29dca404340, type: 3}
+  - {fileID: 21300000, guid: 0e065006582ff4c4b8526424ae94a4b0, type: 3}
+  - {fileID: 21300000, guid: a39b7dcf2d844e0448377512ecb15dd4, type: 3}
+  ropes:
+  - {fileID: 21300000, guid: 4ffcb43cdc0956f44aa119745668c4de, type: 3}
+  - {fileID: 21300000, guid: 43206c2474d20ac4cbb779ac666d7caa, type: 3}
+  - {fileID: 21300000, guid: 51c5ea56089aee24da48d100039a9765, type: 3}
+  wraps:
+  - {fileID: 21300000, guid: 98f6ad3a0283a914088a42e557b36ab2, type: 3}
+  - {fileID: 21300000, guid: 5ce41d266f8f96b4283f02e0934c5d82, type: 3}
+  - {fileID: 21300000, guid: 72903dddb3d69e54f9d5cd025a8b9097, type: 3}
+  knots:
+  - {fileID: 21300000, guid: f88b4f1c0144ae541871c4c4da64a619, type: 3}
+  - {fileID: 21300000, guid: e73d4786cb7f6e94ba341e9190a9a54f, type: 3}
+  - {fileID: 21300000, guid: 5d1fc1478acc2a743a155f08730a6e08, type: 3}
+  backgrounds:
+  - {fileID: 21300000, guid: f6c9c6e754fdcad44861bc3b72ea50e1, type: 3}
+  - {fileID: 21300000, guid: a808b0c5d93cefe439760409fa649a24, type: 3}
+  - {fileID: 21300000, guid: a22028c246356794eb91befe2607790a, type: 3}
+  music:
+  - {fileID: 8300000, guid: 17958862a5dbbb947bba1530b62edc18, type: 3}
+  - {fileID: 8300000, guid: adf4186d58045694c86c0866990140f1, type: 3}
+  - {fileID: 8300000, guid: 23fec434bcae5964fb03e50eda84b2b3, type: 3}
+  knot: {fileID: 21300000, guid: 78e3c33122d34a147be70dfa51cc4c1c, type: 3}
+  coin: {fileID: 21300000, guid: 1d9a58cc453dbcc4397dd4f5b4a5dc4a, type: 3}
+  heart: {fileID: 21300000, guid: 6cd0bf2366bd05f4d86d9de3ed240f99, type: 3}
+  sparkle: {fileID: 21300000, guid: 310374ce43cd14f40bc74c148ecab65a, type: 3}
+  leaf: {fileID: 21300000, guid: 7ddc66ad0acfd024b91ceab5169c81ff, type: 3}
+  bubble: {fileID: 21300000, guid: aab1ba46168106141ba507289e01bc0a, type: 3}
+  glowDot: {fileID: 21300000, guid: 9227fb5d6a5c5ba4891d2de43f5ca59b, type: 3}
+  grab: {fileID: 8300000, guid: 11f6157490d55894ab57631e3a411390, type: 3}
+  rattle: {fileID: 8300000, guid: e1f686f3e7f8a6049b14a3c600611bd5, type: 3}
+  clack: {fileID: 8300000, guid: 9301457b93138b8489e8c9169daee1b0, type: 3}
+  thud: {fileID: 8300000, guid: 3ce882e5cb596594d813ed14f2bc889b, type: 3}
+  chime: {fileID: 8300000, guid: 4c5343f97f75bec4bbecafb468e03cb8, type: 3}
+  cheer: {fileID: 8300000, guid: 13a76d10f26f9ba489b2214daf12f665, type: 3}
+  ding: {fileID: 8300000, guid: 91c60de119933e641bd82bed5ab961c0, type: 3}
+  jingle: {fileID: 8300000, guid: ba11112de0018c344b21e113d82d6a91, type: 3}
+  reveal: {fileID: 8300000, guid: d2883d3ca0a03c24aa93fb87aab5b5c9, type: 3}
+  tap: {fileID: 8300000, guid: a797dac753721f44583f641e74ad3520, type: 3}
+  swingBack: {fileID: 8300000, guid: f4c33b07813c03644a3d5e8831ce0129, type: 3}
+  homeIn: {fileID: 8300000, guid: 45406762d44e77043bb7185f137e0a53, type: 3}

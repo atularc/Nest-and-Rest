@@ -1,0 +1,202 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Atlas_Animals
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 2
+      m_CompressionQuality: 90
+      m_CrunchedCompression: 1
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 2
+      blockOffset: 0
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 72ab498e344025d4096fe11c3435c814, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 4701b6012623066479acb2c02d7815d4: 21300000
+    - ef4d4c21b81ef6c4b9ffbd7cd26e7c59: 21300000
+    - b0498f212e9a93f4380eb2115f32a69e: 21300000
+    - 97b7fc7109fa5694d950a2f9fe7aed3c: 21300000
+    - 2c5d82913f43fb54f9d4f1a797706fea: 21300000
+    - b641b9a18c2779846aad312790cafda9: 21300000
+    - 839150b10a89c5640815eff6dd8806dd: 21300000
+    - 7e33bae115c6fb64787cebc460c1a2ad: 21300000
+    - 7a3d00c273ae2f5499cf298eb813e9fb: 21300000
+    - b12edbc222345464d94a4926dbcca795: 21300000
+    - 49a930f2e8fa0f840871983a3933c613: 21300000
+    - 031c560335f85924eb7078c4d19563ba: 21300000
+    - 83961bc39d8baf243a53477e35cdb242: 21300000
+    - 4a8b33d30f2f6b44587af2fd23187014: 21300000
+    - 30cd1e64e4cc14044a083305afc043aa: 21300000
+    - 698838a5dab9f5a4492f66ea7eca5df0: 21300000
+    - f93693d53156b824eb0ded6b1aee6a03: 21300000
+    - 03ece726616bac44f8b97ca9114d74c4: 21300000
+    - b9cfce36877f84c458fd1335fbb13888: 21300000
+    - eb4dfa76a049b8a4bba021ae7a275e5c: 21300000
+    - 8b93e9f6e9c5c3c4ea591f5667e1b51d: 21300000
+    - b4d720473e7729d45a059079b2f692b1: 21300000
+    - c77154571b6677c489256798786b5696: 21300000
+    - 2c4dd7771adc55d429b687ea5690e18c: 21300000
+    - dd6e8858fd510a74fad916ed96fcfac0: 21300000
+    - 5855c3a8baceeef41a021880f4121d04: 21300000
+    - c0a616e8d9e3b8a49a92367e97b7955f: 21300000
+    - 32c302297237a444da375791891dab6c: 21300000
+    - e9fd0929f980bdc40b6815d73ebd3e71: 21300000
+    - 8cf380b91745276459d8218fc285bb8a: 21300000
+    - c1811f5a14050b44c9b2fa990bb70d60: 21300000
+    - e05f146aa6ee10a4aae8306ae25c9aae: 21300000
+    - 18e009baec7ec3a4d9c58c115750e60b: 21300000
+    - 1424b02b2d363364899ac4ba002ac7a7: 21300000
+    - 3ea7f58b08049264e83a310a229eb1cd: 21300000
+    - d8a194cb0f0a42049b9fd4ce786afb09: 21300000
+    - e41aa5fb0c516dc468b35b39b26d774a: 21300000
+    - 9f76e9ece59c159498703879e4f3aa3f: 21300000
+    - 57045a9d5cc13934a898da706d25f5d9: 21300000
+    - a3196eed4efdffa4995f00a84b97974d: 21300000
+    - 14ec713eb94301240962f1e08d39f1ce: 21300000
+    - 173ced8e66328aa4eb1bc36993cb7f98: 21300000
+    - e798c8ae446cd974095ade7b2cc0a7db: 21300000
+    - 058fc00f00d98f344a0ed9b18de8af74: 21300000
+    - 41d6c85f7bca89d43bb42c34b90e3f1f: 21300000
+    - 7e1fda7fbdc358545a9ae41a4ae5adb0: 21300000
+    - 086dfc7f3741dae4cb48be43803f72dd: 21300000
+    - 077910affa6bb5b4faf958dc0d401e1c: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 4701b6012623066479acb2c02d7815d4, type: 3}
+  - {fileID: 21300000, guid: ef4d4c21b81ef6c4b9ffbd7cd26e7c59, type: 3}
+  - {fileID: 21300000, guid: b0498f212e9a93f4380eb2115f32a69e, type: 3}
+  - {fileID: 21300000, guid: 97b7fc7109fa5694d950a2f9fe7aed3c, type: 3}
+  - {fileID: 21300000, guid: 2c5d82913f43fb54f9d4f1a797706fea, type: 3}
+  - {fileID: 21300000, guid: b641b9a18c2779846aad312790cafda9, type: 3}
+  - {fileID: 21300000, guid: 839150b10a89c5640815eff6dd8806dd, type: 3}
+  - {fileID: 21300000, guid: 7e33bae115c6fb64787cebc460c1a2ad, type: 3}
+  - {fileID: 21300000, guid: 7a3d00c273ae2f5499cf298eb813e9fb, type: 3}
+  - {fileID: 21300000, guid: b12edbc222345464d94a4926dbcca795, type: 3}
+  - {fileID: 21300000, guid: 49a930f2e8fa0f840871983a3933c613, type: 3}
+  - {fileID: 21300000, guid: 031c560335f85924eb7078c4d19563ba, type: 3}
+  - {fileID: 21300000, guid: 83961bc39d8baf243a53477e35cdb242, type: 3}
+  - {fileID: 21300000, guid: 4a8b33d30f2f6b44587af2fd23187014, type: 3}
+  - {fileID: 21300000, guid: 30cd1e64e4cc14044a083305afc043aa, type: 3}
+  - {fileID: 21300000, guid: 698838a5dab9f5a4492f66ea7eca5df0, type: 3}
+  - {fileID: 21300000, guid: f93693d53156b824eb0ded6b1aee6a03, type: 3}
+  - {fileID: 21300000, guid: 03ece726616bac44f8b97ca9114d74c4, type: 3}
+  - {fileID: 21300000, guid: b9cfce36877f84c458fd1335fbb13888, type: 3}
+  - {fileID: 21300000, guid: eb4dfa76a049b8a4bba021ae7a275e5c, type: 3}
+  - {fileID: 21300000, guid: 8b93e9f6e9c5c3c4ea591f5667e1b51d, type: 3}
+  - {fileID: 21300000, guid: b4d720473e7729d45a059079b2f692b1, type: 3}
+  - {fileID: 21300000, guid: c77154571b6677c489256798786b5696, type: 3}
+  - {fileID: 21300000, guid: 2c4dd7771adc55d429b687ea5690e18c, type: 3}
+  - {fileID: 21300000, guid: dd6e8858fd510a74fad916ed96fcfac0, type: 3}
+  - {fileID: 21300000, guid: 5855c3a8baceeef41a021880f4121d04, type: 3}
+  - {fileID: 21300000, guid: c0a616e8d9e3b8a49a92367e97b7955f, type: 3}
+  - {fileID: 21300000, guid: 32c302297237a444da375791891dab6c, type: 3}
+  - {fileID: 21300000, guid: e9fd0929f980bdc40b6815d73ebd3e71, type: 3}
+  - {fileID: 21300000, guid: 8cf380b91745276459d8218fc285bb8a, type: 3}
+  - {fileID: 21300000, guid: c1811f5a14050b44c9b2fa990bb70d60, type: 3}
+  - {fileID: 21300000, guid: e05f146aa6ee10a4aae8306ae25c9aae, type: 3}
+  - {fileID: 21300000, guid: 18e009baec7ec3a4d9c58c115750e60b, type: 3}
+  - {fileID: 21300000, guid: 1424b02b2d363364899ac4ba002ac7a7, type: 3}
+  - {fileID: 21300000, guid: 3ea7f58b08049264e83a310a229eb1cd, type: 3}
+  - {fileID: 21300000, guid: d8a194cb0f0a42049b9fd4ce786afb09, type: 3}
+  - {fileID: 21300000, guid: e41aa5fb0c516dc468b35b39b26d774a, type: 3}
+  - {fileID: 21300000, guid: 9f76e9ece59c159498703879e4f3aa3f, type: 3}
+  - {fileID: 21300000, guid: 57045a9d5cc13934a898da706d25f5d9, type: 3}
+  - {fileID: 21300000, guid: a3196eed4efdffa4995f00a84b97974d, type: 3}
+  - {fileID: 21300000, guid: 14ec713eb94301240962f1e08d39f1ce, type: 3}
+  - {fileID: 21300000, guid: 173ced8e66328aa4eb1bc36993cb7f98, type: 3}
+  - {fileID: 21300000, guid: e798c8ae446cd974095ade7b2cc0a7db, type: 3}
+  - {fileID: 21300000, guid: 058fc00f00d98f344a0ed9b18de8af74, type: 3}
+  - {fileID: 21300000, guid: 41d6c85f7bca89d43bb42c34b90e3f1f, type: 3}
+  - {fileID: 21300000, guid: 7e1fda7fbdc358545a9ae41a4ae5adb0, type: 3}
+  - {fileID: 21300000, guid: 086dfc7f3741dae4cb48be43803f72dd, type: 3}
+  - {fileID: 21300000, guid: 077910affa6bb5b4faf958dc0d401e1c, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - space_dog
+  - forest_bear_happy
+  - space_frog
+  - space_cat
+  - ocean_octopus_happy
+  - space_panda_happy
+  - ocean_pufferfish_happy
+  - ocean_sea_turtle
+  - forest_deer
+  - space_frog_happy
+  - ocean_sea_turtle_happy
+  - ocean_jellyfish_happy
+  - forest_squirrel_happy
+  - forest_fox
+  - ocean_clownfish
+  - space_dog_happy
+  - forest_owl_happy
+  - space_cat_happy
+  - ocean_jellyfish
+  - forest_raccoon_happy
+  - ocean_pufferfish
+  - ocean_octopus
+  - ocean_dolphin_happy
+  - space_purple_alien_happy
+  - ocean_seahorse_happy
+  - space_penguin_happy
+  - forest_deer_happy
+  - space_penguin
+  - space_green_alien_happy
+  - space_koala_happy
+  - forest_bear
+  - forest_owl
+  - ocean_crab_happy
+  - forest_squirrel
+  - space_koala
+  - ocean_crab
+  - ocean_clownfish_happy
+  - forest_bunny_happy
+  - forest_hedgehog_happy
+  - space_panda
+  - ocean_dolphin
+  - forest_hedgehog
+  - forest_fox_happy
+  - space_purple_alien
+  - forest_raccoon
+  - forest_bunny
+  - space_green_alien
+  - ocean_seahorse
+  m_RenderDataMap: {}
+  m_Tag: Atlas_Animals
+  m_IsVariant: 0
