@@ -9,7 +9,7 @@ AudioImporter:
     sampleRateSetting: 2
     sampleRateOverride: 22050
     compressionFormat: 1
-    quality: 0.5
+    quality: 0.4
     conversionMode: 0
     preloadAudioData: 0
   platformSettingOverrides: {}

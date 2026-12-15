@@ -75,13 +75,13 @@ namespace AnimalHomes.EditorTools
             if (!assetPath.StartsWith("Assets/Audio/")) return;
             var ai = (AudioImporter)assetImporter;
             bool music = assetPath.Contains("music");
-            ai.forceToMono = !music;
+            ai.forceToMono = true;   // mono everywhere: half the size, no difference on phones
             ai.loadInBackground = music;
             var st = ai.defaultSampleSettings;
             st.compressionFormat = AudioCompressionFormat.Vorbis;
-            st.quality = music ? 0.4f : 0.5f;
+            st.quality = music ? 0.25f : 0.4f;
             st.loadType = music ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
-            st.sampleRateSetting = music ? AudioSampleRateSetting.PreserveSampleRate : AudioSampleRateSetting.OverrideSampleRate;
+            st.sampleRateSetting = AudioSampleRateSetting.OverrideSampleRate;
             st.sampleRateOverride = 22050;
             ai.defaultSampleSettings = st;
         }

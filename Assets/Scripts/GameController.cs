@@ -440,7 +440,7 @@ namespace AnimalHomes
             undoStack.RemoveAt(undoStack.Count - 1);
             usedUndo = true;
             boardView.Build(board);
-            AudioService.I.Play(art.swingBack ? art.swingBack : art.thud, 1.1f, 0.7f);
+            AudioService.I.Play(art.swingBack ? art.swingBack : art.thud, 1f, 0.7f);
             RefreshTools();
         }
 

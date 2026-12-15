@@ -309,7 +309,7 @@ namespace AnimalHomes
             selS = s; selK = k;
             for (int i = k; i < grid[s].Count; i++) grid[s][i].rt.anchoredPosition = strings[s].SlotLocal(i) + Vector2.up * 6f;
             strings[s].Kick(2f);
-            AudioService.I.Play(art.grab, 1.05f, 0.8f);
+            AudioService.I.Play(art.grab, 1f, 0.8f);
             Haptics.Play(10);
             for (int t = 0; t < board.Count; t++) strings[t].SetGlow(board.CanDrop(s, k, t));
         }
@@ -326,7 +326,7 @@ namespace AnimalHomes
         {
             var bv = grid[s][k];
             StartCoroutine(Shake(bv.rt, strings[s].SlotLocal(k)));
-            AudioService.I.Play(art.thud, 1.2f, 0.6f);
+            AudioService.I.Play(art.thud, 1f, 0.6f);
         }
 
         IEnumerator Shake(RectTransform rt, Vector2 home)
@@ -500,7 +500,7 @@ namespace AnimalHomes
             // reference video: the whole chain lands in ~6 frames at 30 fps (0.2 s), top first, small settle
             yield return new WaitForSeconds(i * 0.02f);
             yield return Tween.Move(bv.rt, slot, 0.15f, Ease.OutBack);
-            AudioService.I.Play(art.clack, 1f + i * 0.08f, 0.9f);
+            AudioService.I.Play(art.clack, 0.94f + i * 0.03f, 0.9f);   // gentle rise, never shrill
         }
 
         IEnumerator RevealRoutine(BeadView bv)
@@ -598,7 +598,7 @@ namespace AnimalHomes
                 bv.rt.anchoredPosition = Vector2.LerpUnclamped(from, slot, e);
                 bv.rt.localScale = Vector3.one * Mathf.Clamp01(e * 3f);
             }, Ease.OutBack);
-            AudioService.I.Play(art.clack, 1.1f, 0.5f);
+            AudioService.I.Play(art.clack, 1f, 0.5f);
         }
 
         /// <summary>Dev/test: performs a legal move with the normal drop animation.</summary>

@@ -105,7 +105,7 @@ namespace AnimalHomes
             yield return Tween.Run(0.25f, t => { rt.anchoredPosition = Vector2.Lerp(a, burst, t); rt.localScale = Vector3.one * t; });
             yield return Tween.Run(0.45f, t => rt.anchoredPosition = Vector2.Lerp(burst, b, t), Ease.InOutCubic);
             img.gameObject.SetActive(false);
-            AudioService.I.Play(AudioService.I.art.tap, 1.6f, 0.4f);
+            AudioService.I.Play(AudioService.I.art.tap, 1f, 0.4f);
             onArrive?.Invoke();
         }
 

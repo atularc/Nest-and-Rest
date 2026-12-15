@@ -132,14 +132,52 @@ namespace AnimalHomes
                 Ready = true; done?.Invoke();
                 return;
             }
+            bool answered = false;
             YouTubePlayables.LoadData((ok, json) =>
             {
+                if (answered) return; answered = true;
+                bool late = Ready;   // the game already started on a fresh save
+                if (late)
+                {
+                    if (!ok) return;
+                    var cloudData = Parse(json);
+                    if (cloudData.level >= data.level) data = cloudData;   // keep whichever got further
+                    cloudLoaded = true; lastSaved = json;
+                    Debug.Log("[Save] cloud save arrived late, saving is on now");
+                    Save();
+                    return;
+                }
                 cloudLoaded = ok;
                 data = Parse(ok ? json : "");
                 lastSaved = ok ? json : null;
                 if (!ok) Debug.LogError("[Save] cloud load failed: progress this session will not be saved");
                 Ready = true; done?.Invoke();
             });
+            // Host never answers (e.g. a site preview that frames the game but is not YouTube): don't hang on the loading screen.
+            Timer.After(LoadTimeout, () =>
+            {
+                if (Ready || answered) return;
+                Debug.LogWarning("[Save] no answer from YouTube loadData in " + LoadTimeout + " s, starting on a fresh save");
+                data = Parse(""); cloudLoaded = false;
+                Ready = true; done?.Invoke();
+            });
+        }
+
+        const float LoadTimeout = 8f;
+
+        /// <summary>Real-time one-shot timer that does not need a scene object.</summary>
+        class Timer : MonoBehaviour
+        {
+            public static void After(float sec, Action a)
+            {
+                var go = new GameObject("Save Timer"); DontDestroyOnLoad(go);
+                go.AddComponent<Timer>().StartCoroutine(Run(go, sec, a));
+            }
+            static System.Collections.IEnumerator Run(GameObject go, float sec, Action a)
+            {
+                yield return new WaitForSecondsRealtime(sec);
+                a(); Destroy(go);
+            }
         }
 
         public static void Save()

@@ -96,8 +96,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: a22028c246356794eb91befe2607790a, type: 3}
   music:
   - {fileID: 8300000, guid: 17958862a5dbbb947bba1530b62edc18, type: 3}
-  - {fileID: 8300000, guid: adf4186d58045694c86c0866990140f1, type: 3}
-  - {fileID: 8300000, guid: 23fec434bcae5964fb03e50eda84b2b3, type: 3}
+  - {fileID: 8300000, guid: 17958862a5dbbb947bba1530b62edc18, type: 3}
+  - {fileID: 8300000, guid: 17958862a5dbbb947bba1530b62edc18, type: 3}
   knot: {fileID: 21300000, guid: 78e3c33122d34a147be70dfa51cc4c1c, type: 3}
   coin: {fileID: 21300000, guid: 1d9a58cc453dbcc4397dd4f5b4a5dc4a, type: 3}
   heart: {fileID: 21300000, guid: 6cd0bf2366bd05f4d86d9de3ed240f99, type: 3}

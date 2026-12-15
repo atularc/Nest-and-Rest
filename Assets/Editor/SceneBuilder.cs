@@ -71,7 +71,7 @@ namespace AnimalHomes.EditorTools
             art.racks = worlds.Select(w => S($"Worlds/rack_{w}.png")).ToArray();
             art.ropes = worlds.Select(w => S($"Worlds/rope_{w}.png")).ToArray();
             art.backgrounds = worlds.Select(w => S($"Backgrounds/bg_{w}.jpg")).ToArray();
-            art.music = worlds.Select(w => A($"music_{w}")).ToArray();
+            art.music = worlds.Select(w => A("music_main")).ToArray();   // one calm loop for every world (smaller build)
             art.knot = S("UI/knot.png");
             art.wraps = worlds.Select(w => S($"Worlds/wrap_{w}.png")).ToArray();
             art.knots = worlds.Select(w => S($"Worlds/knot_{w}.png")).ToArray();
