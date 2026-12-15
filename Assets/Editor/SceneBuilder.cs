@@ -713,10 +713,8 @@ namespace AnimalHomes.EditorTools
             Wire(cont, gc.UI_ClosePanel);
 
             gc.relaxedRow = RelaxedLink(card, new Vector2(0, -367), gc.UI_ToggleRelaxed);
-            var links = CenterRow(card, "Links", new Vector2(700, 46), new Vector2(0, -446), 56);
-            var r = TextLink(links, "Restore Purchases", "Restore Purchases", new Vector2(300, 46), Vector2.zero, gc.UI_Restore);
-            var pv = TextLink(links, "Privacy", "Privacy Policy", new Vector2(300, 46), Vector2.zero, gc.UI_Privacy);
-            foreach (var b in new[] { r, pv }) { var t = b.GetComponent<TMP_Text>(); t.enableAutoSizing = false; t.fontSize = 32; t.textWrappingMode = TextWrappingModes.NoWrap; t.color = new Color32(0x24, 0x47, 0x6B, 255); }
+            // no "Restore Purchases" / "Privacy Policy" links: YouTube Playables forbids off-platform purchases and
+            // clickable links to external sites (design 6.2, monetization 3.1); YouTube covers privacy for players.
         }
 
         static ToggleRow Tile(RectTransform well, string label, string glyph, float x, UnityAction action)

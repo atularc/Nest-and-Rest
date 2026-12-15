@@ -27,12 +27,13 @@ namespace AnimalHomes.EditorTools
             PlayerSettings.Android.applicationEntry = AndroidApplicationEntry.Activity;
             PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
-            PlayerSettings.WebGL.decompressionFallback = true;     // runs from any static server
-            PlayerSettings.WebGL.dataCaching = true;
+            PlayerSettings.WebGL.decompressionFallback = true;     // runs from any static server, YouTube's included
+            PlayerSettings.WebGL.dataCaching = false;               // YouTube Playables: no browser storage besides the SDK cloud save
+            PlayerSettings.WebGL.nameFilesAsHashes = false;
             // portrait web / playable: our template keeps a 9:16 stage (fills portrait phones, centred column elsewhere)
             PlayerSettings.WebGL.template = "PROJECT:Portrait";
             PlayerSettings.defaultWebScreenWidth = 540; PlayerSettings.defaultWebScreenHeight = 960;
-            PlayerSettings.runInBackground = false;
+            PlayerSettings.runInBackground = true;   // YouTube Playables: pause only on ytgame onPause, never on focus/visibility
             PlayerSettings.SplashScreen.showUnityLogo = false;
             var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Art/AppIcon/app_icon.png");
             if (icon && PlayerSettings.GetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, IconKind.Any).All(t => t == null))   // only fills an empty icon
@@ -105,6 +106,15 @@ namespace AnimalHomes.EditorTools
                 sb.AppendLine($"  {len / 1024f,9:0.0} KB  {f.Replace('\\', '/')}");
             }
             sb.AppendLine($"  TOTAL {total / 1048576f:0.00} MB (phase 1 target 16 MB, hard limit 20 MB)");
+            // YouTube Playables bundle rules (stability 3.1, 9.1, 10.1)
+            var files = Directory.GetFiles(dir, "*", SearchOption.AllDirectories);
+            if (files.Length > 8000) Debug.LogError($"[Build] Playables: {files.Length} files, limit is 8000");
+            foreach (var f in files)
+            {
+                if (new FileInfo(f).Length >= 30L * 1024 * 1024) Debug.LogError($"[Build] Playables: {f} is 30 MiB or more");
+                if (!System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(f), "^[A-Za-z0-9_.-]+$")) Debug.LogError($"[Build] Playables: bad file name {f}");
+            }
+            sb.AppendLine($"  {files.Length} files");
             Debug.Log(sb.ToString());
             File.WriteAllText(Path.Combine(dir, "..", Path.GetFileName(dir) + "_size.txt"), sb.ToString());
             return total;

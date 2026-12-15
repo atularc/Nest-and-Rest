@@ -82,55 +82,126 @@ namespace AnimalHomes
         public List<string> unlockedCosmetics = new List<string>();
     }
 
-    /// <summary>Local save (PlayerPrefs JSON). One class so cloud save can be plugged in later.</summary>
+    /// <summary>
+    /// Progress save. On YouTube Playables the only store is the SDK cloud save (rules 4.1-4.3: load before any save,
+    /// no other mechanism). Outside Playables (Editor, local web test) PlayerPrefs stands in so testing keeps progress.
+    /// </summary>
     public static class SaveService
     {
         const string Key = "ah_save_v1";
+        const int MaxBytes = 3 * 1024 * 1024;
         static SaveData data;
+        static bool cloud, cloudLoaded, saving, pending;
+        static string lastSaved;
 
-        public static SaveData Data
+        /// <summary>True once Load has finished (successfully or not). The game waits for this before showing a level.</summary>
+        public static bool Ready { get; private set; }
+
+        public static SaveData Data => data ??= Fresh();
+
+        static SaveData Fresh() => new SaveData();
+
+        static SaveData Parse(string json)
         {
-            get
+            SaveData d = null;
+            if (!string.IsNullOrEmpty(json))
             {
-                if (data == null)
-                {
-                    var json = PlayerPrefs.GetString(Key, "");
-                    data = string.IsNullOrEmpty(json) ? new SaveData() : JsonUtility.FromJson<SaveData>(json);
-                    if (data.familiesHome == null || data.familiesHome.Length != Species.Count) data.familiesHome = new int[Species.Count];
-                }
-                return data;
+                try { d = JsonUtility.FromJson<SaveData>(json); }
+                catch (Exception e) { Debug.LogWarning("[Save] unreadable save, starting fresh: " + e.Message); YouTubePlayables.LogWarning(); }
             }
+            d ??= Fresh();
+            // older or partial saves: fill anything missing so every version reads cleanly (rule 4.4)
+            if (d.familiesHome == null || d.familiesHome.Length != Species.Count)
+            {
+                var f = new int[Species.Count];
+                if (d.familiesHome != null) Array.Copy(d.familiesHome, f, Mathf.Min(f.Length, d.familiesHome.Length));
+                d.familiesHome = f;
+            }
+            if (d.level < 1) d.level = 1;
+            d.unlockedCosmetics ??= new List<string>();
+            d.lastDailyDate ??= "";
+            return d;
+        }
+
+        public static void Load(Action done)
+        {
+            cloud = YouTubePlayables.InEnv;
+            if (!cloud)
+            {
+                data = Parse(PlayerPrefs.GetString(Key, ""));
+                Ready = true; done?.Invoke();
+                return;
+            }
+            YouTubePlayables.LoadData((ok, json) =>
+            {
+                cloudLoaded = ok;
+                data = Parse(ok ? json : "");
+                lastSaved = ok ? json : null;
+                if (!ok) Debug.LogError("[Save] cloud load failed: progress this session will not be saved");
+                Ready = true; done?.Invoke();
+            });
         }
 
         public static void Save()
         {
-            PlayerPrefs.SetString(Key, JsonUtility.ToJson(Data));
-            PlayerPrefs.Save();
+            if (!Ready) return;
+            var json = JsonUtility.ToJson(Data);
+            if (!cloud) { PlayerPrefs.SetString(Key, json); PlayerPrefs.Save(); return; }
+            if (!cloudLoaded) return;   // never write over a save we could not read
+            if (json == lastSaved) return;
+            if (json.Length * 2 > MaxBytes) { Debug.LogError("[Save] save too large, skipped"); return; }
+            if (saving) { pending = true; return; }   // one request at a time; the newest state goes next
+            saving = true;
+            YouTubePlayables.SaveData(json, ok =>
+            {
+                saving = false;
+                if (ok) lastSaved = json;
+                if (pending) { pending = false; Save(); }
+            });
         }
-
-        public static void ResetAll() { data = new SaveData(); Save(); }
     }
 
-    // ------------------------------------------------------------------ ads (phase 1 stub)
-    /// <summary>Phase 1: every rewarded request grants immediately; no ad SDK. Phase 2 plugs SDKs in here.</summary>
+    // ------------------------------------------------------------------ ads (YouTube Playables ads only)
+    /// <summary>
+    /// Rewarded ads are opt-in from buttons with an ad badge; the reward is given only when YouTube reports it earned.
+    /// When no ad can be shown at all (desktop web, ad cap, ads off in the portal) the reward is given anyway so a
+    /// button never does nothing. Interstitials only at a transition (win screen -> next level), never mid-play.
+    /// </summary>
     public static class AdService
     {
+        static bool busy;
+        static bool interstitialDue;
+
         public static void RequestRewarded(string placement, Action onReward, Action onFail = null)
         {
-            Debug.Log($"[AdService] rewarded '{placement}' granted (phase 1 stub)");
-            onReward?.Invoke();
+            if (busy) return;
+            busy = true;
+            YouTubePlayables.RequestRewarded(placement, r =>
+            {
+                busy = false;
+                Debug.Log($"[AdService] rewarded '{placement}': {r}");
+                if (r == YouTubePlayables.RewardResult.Declined) onFail?.Invoke();
+                else onReward?.Invoke();
+            });
         }
 
-        /// <summary>After every 3rd win, never before level 4. Stub only logs.</summary>
+        /// <summary>After every 3rd win, never before level 4. Shown when the player leaves the win screen.</summary>
         public static void OnLevelWon(int level)
         {
             var d = SaveService.Data;
-            if (d.removeAds || level < 4) return;
+            if (level < 4) return;
             if (++d.winsSinceInterstitial >= 3)
             {
                 d.winsSinceInterstitial = 0;
-                Debug.Log("[AdService] interstitial slot (phase 1 stub, nothing shown)");
+                interstitialDue = true;
             }
+        }
+
+        public static void ShowInterstitialIfDue()
+        {
+            if (!interstitialDue) return;
+            interstitialDue = false;
+            YouTubePlayables.RequestInterstitial();
         }
     }
 

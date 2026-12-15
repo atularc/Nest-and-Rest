@@ -91,11 +91,13 @@ namespace AnimalHomes
         CanvasGroup openPanel;
 
         SaveData Data => SaveService.Data;
-        public bool InputEnabled => gameScreen.activeSelf && openPanel == null && !won;
+        public bool InputEnabled => gameScreen.activeSelf && openPanel == null && !won && !YouTubePlayables.Paused;
 
         // ================================================================== lifecycle
         void Awake()
         {
+            YouTubePlayables.Init();
+            YouTubePlayables.PauseRequested += OnPlayablesPause;
             Application.targetFrameRate = 60;
             ReducedMotion = Haptics.ReducedMotion();
             pack = levelPack ? JsonUtility.FromJson<LevelPack>(levelPack.text) : new LevelPack();
@@ -106,6 +108,25 @@ namespace AnimalHomes
             foreach (var p in new[] { winPanel, stuckPanel, albumPanel, settingsPanel, dailyPanel }) if (p) HidePanelNow(p);
             fx.ClearAll();
             loadingCo = StartCoroutine(LoadingRoutine());
+            SaveService.Load(OnSaveLoaded);
+        }
+
+        void OnDestroy() { YouTubePlayables.PauseRequested -= OnPlayablesPause; }
+
+        /// <summary>YouTube is pausing us (ad, app in background, user leaving): save now, we may not come back.</summary>
+        void OnPlayablesPause() { if (SaveService.Ready) SaveService.Save(); }
+
+        void OnSaveLoaded()
+        {
+            AudioService.I.ApplySettings();   // saved Sound / Music toggles
+            YouTubePlayables.SendScore(Data.level - 1);   // best score = levels completed, same value the save holds
+        }
+
+        /// <summary>Esc closes an open dialog (Playables design 2.6). Win and No-moves panels stay: they need a choice.</summary>
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Escape) && openPanel && openPanel != winPanel && openPanel != stuckPanel && !YouTubePlayables.Paused)
+                HidePanel(openPanel);
         }
 
         public bool PointerOverBoard(Vector2 screen) => RectTransformUtility.RectangleContainsScreenPoint(boardRect, screen, null);
@@ -113,23 +134,22 @@ namespace AnimalHomes
         // ================================================================== home
         Coroutine loadingCo;
         /// <summary>Dev/capture: end the loading screen now and start the level.</summary>
-        public void DebugSkipLoading() { if (loadingCo != null) { StopCoroutine(loadingCo); loadingCo = null; UI_Play(); } }
+        public void DebugSkipLoading() { if (loadingCo != null && SaveService.Ready) { StopCoroutine(loadingCo); loadingCo = null; UI_Play(); YouTubePlayables.GameReady(); } }
 
         /// <summary>Loading screen: bar fills, animals hop, then the current level starts.</summary>
         IEnumerator LoadingRoutine()
         {
             gameScreen.SetActive(false);
             homeScreen.SetActive(true);
-            int w = LevelGenerator.WorldFor(Data.level);
-            art.world = w;
-            AudioService.I.PlayMusic(art.W(art.music));
             if (loadingTip) loadingTip.text = Tips[UnityEngine.Random.Range(0, Tips.Length)];
             if (loadingRunner) { loadingRunner.localScale = Vector3.one; loadingRunner.gameObject.SetActive(true); }
             float full = loadingFill ? ((RectTransform)loadingFill.parent).rect.width - 2f * loadingFill.anchoredPosition.x : 0f;   // same inset both ends
-            const float dur = 1.8f;
-            for (float t = 0; t < dur; t += Time.deltaTime)
+            yield return new WaitForEndOfFrame();
+            YouTubePlayables.FirstFrameReady();   // the loading screen is on screen now
+            const float dur = 1.2f;
+            for (float t = 0; t < dur || !SaveService.Ready; t += Time.deltaTime)
             {
-                float k = t / dur, e = k < 0.7f ? k * 0.85f / 0.7f : 0.85f + (k - 0.7f) / 0.3f * 0.15f;   // speeds up near the end
+                float k = Mathf.Min(t / dur, SaveService.Ready ? 1f : 0.95f), e = k < 0.7f ? k * 0.85f / 0.7f : 0.85f + (k - 0.7f) / 0.3f * 0.15f;   // speeds up near the end
                 float fw = Mathf.Max(loadingFill ? loadingFill.sizeDelta.y : 0f, full * e);   // never narrower than its two round caps
                 if (loadingFill) loadingFill.sizeDelta = new Vector2(fw, loadingFill.sizeDelta.y);
                 if (loadingRunner) loadingRunner.anchoredPosition = new Vector2(8f + fw, loadingRunner.anchoredPosition.y);
@@ -141,6 +161,8 @@ namespace AnimalHomes
             }
             if (loadingFill) loadingFill.sizeDelta = new Vector2(full, loadingFill.sizeDelta.y);
             if (loadingStatus) loadingStatus.text = "Loading... 100%";
+            art.world = LevelGenerator.WorldFor(Data.level);
+            AudioService.I.PlayMusic(art.W(art.music));
             if (loadingRunner && loadingHome)   // the runner hops into its home
             {
                 Vector3 a0 = loadingRunner.position, a1 = loadingHome.position;
@@ -158,6 +180,7 @@ namespace AnimalHomes
             yield return new WaitForSeconds(0.2f);
             loadingCo = null;
             UI_Play();
+            YouTubePlayables.GameReady();   // loading screen gone, the level takes input
         }
 
         void ShowHome()
@@ -329,9 +352,10 @@ namespace AnimalHomes
             else
             {
                 AdService.OnLevelWon(level.number);
-                Data.level = level.number + 1;
+                Data.level = Mathf.Max(Data.level, level.number + 1);
             }
             SaveService.Save();
+            YouTubePlayables.SendScore(Data.level - 1);
 
             AudioService.I.Play(art.jingle);
             Haptics.Play(30, 50, 30);
@@ -375,6 +399,7 @@ namespace AnimalHomes
         public void UI_Next()
         {
             HidePanel(winPanel);
+            AdService.ShowInterstitialIfDue();   // natural break: win screen -> next level
             if (isDaily) { ShowHome(); return; }
             StartLevel(LoadLevel(Data.level));
         }
@@ -509,8 +534,6 @@ namespace AnimalHomes
         public void UI_ToggleVibration() { Data.vibration = !Data.vibration; AfterSetting(); if (Data.vibration) Haptics.Play(20); }
         public void UI_ToggleRelaxed() { Data.relaxed = !Data.relaxed; AfterSetting(); }
         void AfterSetting() { SaveService.Save(); AudioService.I.ApplySettings(); RefreshSettings(); if (gameScreen.activeSelf) RefreshTools(); }
-        public void UI_Restore() { Debug.Log("[Purchases] Restore: no purchase SDK in phase 1"); }
-        public void UI_Privacy() { Application.OpenURL("https://example.com/privacy"); }
 
         // ================================================================== daily
         static string Today => DateTime.Now.ToString("yyyy-MM-dd");
