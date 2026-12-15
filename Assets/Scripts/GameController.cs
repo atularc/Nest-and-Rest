@@ -91,7 +91,7 @@ namespace AnimalHomes
         CanvasGroup openPanel;
 
         SaveData Data => SaveService.Data;
-        public bool InputEnabled => gameScreen.activeSelf && openPanel == null && !won && !YouTubePlayables.Paused;
+        public bool InputEnabled => gameScreen.activeSelf && openPanel == null && !won && !YouTubePlayables.InputBlocked;
 
         // ================================================================== lifecycle
         void Awake()
@@ -125,7 +125,7 @@ namespace AnimalHomes
         /// <summary>Esc closes an open dialog (Playables design 2.6). Win and No-moves panels stay: they need a choice.</summary>
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape) && openPanel && openPanel != winPanel && openPanel != stuckPanel && !YouTubePlayables.Paused)
+            if (Input.GetKeyDown(KeyCode.Escape) && openPanel && openPanel != winPanel && openPanel != stuckPanel && !YouTubePlayables.InputBlocked)
                 HidePanel(openPanel);
         }
 

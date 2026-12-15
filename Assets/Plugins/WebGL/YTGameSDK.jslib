@@ -15,7 +15,20 @@ var YTGameSDKLib = {
     setPaused: function (p) {
       if (YTG.paused === p) return;
       YTG.paused = p;
-      try { if (typeof WEBAudio !== 'undefined' && WEBAudio.audioContext) { if (p) WEBAudio.audioContext.suspend(); else WEBAudio.audioContext.resume(); } } catch (e) {}
+      try {
+        var ctx = (typeof WEBAudio !== 'undefined') ? WEBAudio.audioContext : null;
+        if (ctx) {
+          if (p) {
+            // Unity resumes its audio on every tap (browser autoplay unlock). While YouTube has the game paused,
+            // nothing may play, so hold resume() off until onResume.
+            ctx.resume = function () { return Promise.resolve(); };
+            ctx.suspend();
+          } else {
+            delete ctx.resume;   // back to AudioContext.prototype.resume
+            ctx.resume();
+          }
+        }
+      } catch (e) {}
       try { if (p) Browser.mainLoop.pause(); else Browser.mainLoop.resume(); } catch (e) {}
     }
   },
@@ -104,6 +117,17 @@ var YTGameSDKLib = {
     } catch (e) { done(-1); }
   },
   YT_RequestRewarded__deps: ['$YTG'],
+
+  // Replaces Emscripten's emscripten_set_interval. Unity uses it as a backup ticker that steps frames whenever the
+  // normal requestAnimationFrame loop is not running (meant for background tabs). While YouTube has the game paused
+  // that would keep rendering and running game code, so the tick is skipped until onResume.
+  emscripten_set_interval: function (cb, msecs, userData) {
+    return setInterval(function () {
+      if (YTG.paused) return;
+      callUserCallback(function () { {{{ makeDynCall('vi', 'cb') }}}(userData); });
+    }, msecs);
+  },
+  emscripten_set_interval__deps: ['$YTG', '$callUserCallback'],
 
   YT_LogError: function () { if (YTG.has()) try { ytgame.health.logError(); } catch (e) {} },
   YT_LogError__deps: ['$YTG'],

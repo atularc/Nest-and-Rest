@@ -50,10 +50,10 @@ namespace AnimalHomes
 
         void Update()
         {
-            float dt = Time.unscaledDeltaTime;
+            float dt = Mathf.Min(Time.deltaTime, 0.1f);   // scaled: freezes while YouTube has the game paused
             bool calm = GameController.ReducedMotion;
             if (rays && !calm) rays.Rotate(0, 0, -18f * dt);
-            if (glow) glow.localScale = Vector3.one * (1f + (calm ? 0f : Mathf.Sin(Time.unscaledTime * 2.4f) * 0.06f));
+            if (glow) glow.localScale = Vector3.one * (1f + (calm ? 0f : Mathf.Sin(Time.time * 2.4f) * 0.06f));
 
             if (sparkles != null && sparkT != null)
                 for (int i = 0; i < sparkles.Length; i++)
@@ -73,11 +73,11 @@ namespace AnimalHomes
                 for (int i = 0; i < confetti.Length; i++)
                 {
                     var r = confetti[i].rectTransform;
-                    float sway = Mathf.Sin(Time.unscaledTime * 3f + i) * 40f;
+                    float sway = Mathf.Sin(Time.time * 3f + i) * 40f;
                     r.anchoredPosition += new Vector2(vel[i].x + sway, vel[i].y) * dt;
                     r.Rotate(0, 0, spin[i] * dt);
                     // flutter: squash the width like a turning paper strip
-                    float f = Mathf.Abs(Mathf.Sin(Time.unscaledTime * 5f + i * 0.7f));
+                    float f = Mathf.Abs(Mathf.Sin(Time.time * 5f + i * 0.7f));
                     r.localScale = new Vector3(0.35f + 0.65f * f, 1f, 1f);
                     if (r.anchoredPosition.y < bottom) Respawn(i, false);
                 }

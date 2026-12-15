@@ -152,13 +152,48 @@ namespace AnimalHomes
             AudioListener.pause = Paused;
         }
 
+        /// <summary>Taps are ignored until this (realtime): input queued while paused must not fire on resume.</summary>
+        public static float InputBlockedUntil { get; private set; }
+        public static bool InputBlocked => Paused || Time.realtimeSinceStartup < InputBlockedUntil;
+
         static void SetPaused(bool p)
         {
             if (Paused == p) return;
             Paused = p;
-            Time.timeScale = p ? 0f : 1f;
+            Time.timeScale = p ? 0f : 1f;   // every tween, coroutine wait and animation runs on scaled time
             ApplyAudio();
+            if (p)
+            {   // no button can be pressed while paused (keep the reference: a disabled EventSystem is no longer "current")
+                var es = UnityEngine.EventSystems.EventSystem.current;
+                if (es) { pausedEventSystem = es; es.enabled = false; }
+            }
+            else
+            {
+                InputBlockedUntil = Time.realtimeSinceStartup + 0.25f;
+                ResumeInput.Run();
+            }
             if (p) PauseRequested?.Invoke(); else ResumeRequested?.Invoke();
+        }
+
+        static UnityEngine.EventSystems.EventSystem pausedEventSystem;
+
+        /// <summary>Turns UI input back on a moment after resume, once taps queued during the pause are flushed.</summary>
+        class ResumeInput : MonoBehaviour
+        {
+            static ResumeInput inst;
+            public static void Run()
+            {
+                if (!inst) { var go = new GameObject("YT Resume Input"); DontDestroyOnLoad(go); inst = go.AddComponent<ResumeInput>(); }
+                inst.StopAllCoroutines();
+                inst.StartCoroutine(inst.Enable());
+            }
+            System.Collections.IEnumerator Enable()
+            {
+                while (Paused || Time.realtimeSinceStartup < InputBlockedUntil) yield return null;
+                if (Paused) yield break;
+                if (pausedEventSystem) pausedEventSystem.enabled = true;
+                pausedEventSystem = null;
+            }
         }
 
         static float lastErrorReport = -100f;
