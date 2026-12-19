@@ -10,8 +10,9 @@
     <style>
       /* Portrait only (playable ads / web): a 9:16 stage. Portrait screens are filled edge to edge (the game's UI scales
          to any portrait shape); landscape or desktop screens get a centred portrait column, never a stretched landscape game. */
-      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1f3550; touch-action: none; }
-      #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #1f3550; }
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #8fd0f5 url("side_bg.jpg") center / cover no-repeat; touch-action: none; }
+      /* the side areas on wide screens show a soft, blurred view of the game's meadow instead of empty bars */
+      #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #8fd0f5; box-shadow: 0 0 40px rgba(20, 50, 80, 0.35); }
       #unity-canvas { display: block; width: 100%; height: 100%; background: {{{ BACKGROUND_COLOR }}}; outline: none; }
     </style>
   </head>
